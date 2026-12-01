@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom'
 import Layout from './components/layout/Layout.jsx'
 import Home from './pages/Home.jsx'
 import Members from './pages/Members.jsx'
+import MemoryDetail from './pages/MemoryDetail.jsx'
 import Stub from './pages/Stub.jsx'
 
 export default function App() {
@@ -10,7 +11,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="archive" element={<Stub title="Archive" note="Browse every memory in grid, masonry, list, and timeline views." />} />
-        <Route path="archive/:id" element={<Stub title="Memory" />} />
+        <Route path="archive/:id" element={<MemoryDetail />} />
         <Route path="timeline" element={<Stub title="Timeline" note="Your family's story, year by year." />} />
         <Route path="collections" element={<Stub title="Collections" note="Memories gathered around a theme." />} />
         <Route path="members" element={<Members />} />

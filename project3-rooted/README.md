@@ -17,7 +17,8 @@ ROOTED is built around **Family Spaces**: a private *My Archive* plus a shared s
 ## Current Features
 
 - **Family Spaces and a space switcher** — switch between My Archive, Syed Family, and Khan/Asif Family from the header; the home page and members list update for the space you pick
-- **Home** — a welcome section for the current space, summary counts (people, households, memories saved), and an empty state that invites the first memory
+- **Home** — a welcome section for the current space, summary counts (people, households, memories saved, contributors), recent memories, an "Ask someone this week" prompt, and a list of who has been sharing
+- **Memories** — memory cards sorted into three categories (Stories & Journeys, Traditions & Culture, Moments & Keepsakes), with a full memory page showing the story, who shared it, who is in it, and related memories
 - **Members** — everyone in a family space, grouped by household with their relationship shown; grandparents who have passed are marked "In loving memory"
 - **Responsive layout and navigation** — a sticky header with navigation that collapses to a scrollable row on small screens
 
@@ -27,7 +28,10 @@ ROOTED is built around **Family Spaces**: a private *My Archive* plus a shared s
 The dropdown in the header controls which space you are viewing. The immediate family (my parents, my sister, and I) belongs to both family spaces, while each side's extended family appears only in its own space. My Archive is a private space containing only me.
 
 ### Home
-The home page opens with the space name and a short description, followed by a row of counts for that space and a "Recent memories" section. Because no memories have been added yet, it shows an empty state with a prompt to add the first one.
+The home page opens with the space name and a short description, followed by a row of counts for that space. Below that, "Recent memories" shows the newest memory cards, and a space with no memories yet shows an empty state that invites the first one. An olive "Ask someone this week" card offers a conversation starter, such as "What is a tradition you hope we never stop doing?", with a button to get another question. Next to it, "Who's been sharing" lists the contributors in the space and how many memories each has added.
+
+### Memories
+Each memory card shows its category, title, when it happened, and who shared it. Cards that do not have a photo show a pull-quote from the story on a tinted background, with a different tint for each category. Clicking a card opens the memory page, which shows the full story, who shared it, the people in it, and any related memories. For example, two family members each shared a memory about the same Thanksgiving pajama tradition, and the two are linked to each other.
 
 ### Members
 Members are grouped by household (for example, "Moqeeth & Maleha's family") so a large family reads as families and people instead of a long list of names. Each person has an initials avatar and a label for how they are related to me. Switching to a different space shows that space's households. My Archive shows a note that it is private.
@@ -46,11 +50,22 @@ Questions:
 6. *(Optional)* A tradition we always do, and what it means to you
 7. *(Optional)* One fun fact about you, or what you're known for in the family
 
+**Responses and findings:** The survey received 5 responses. One person answered the optional questions in a way that didn't match what I was asking, so I set it aside and used the remaining 4 for the findings below. This is a small sample, so I treated it as direction for the design, not proof.
+
+- **What people want to keep:** All 4 chose *Stories from the past*, *Traditions and celebrations*, and *Photos with their stories*. Two also chose *How the family got here*. Nobody chose recipes, which is why ROOTED focuses on stories, traditions, and moments instead.
+- **Who the stories come from:** Everyone named the older generation (parents, aunts and uncles, or grandparents) as the people they go to for stories.
+- **How people would share:** Half chose *Upload a photo with a caption*, one chose *Say it out loud*, and one chose *Type it*. Nobody picked the structured template.
+- **Optional questions:** Only one person wrote both a story and a tradition, and one more shared a tradition. People were willing to answer short questions but less willing to write something from scratch, which is part of why ROOTED includes conversation-starter prompts.
+- **Real content:** The stories and traditions that people shared are used as real memories in the prototype.
+
 ### Design decisions so far
 - **Warm editorial look.** The palette of linen, sand, clay, olive, and ink, paired with an elegant serif (Fraunces) for headings and a clean sans-serif (DM Sans) for the interface, is meant to feel more like a family album than a database or a social feed.
 - **Spaces as the organizing idea.** Families are not one group, and mine is two large sides, so the interface is organized around switching between spaces and keeping each one's members and memories separate.
 - **Households for large families.** Grouping members by household keeps the Members page readable at 40+ people.
 - **Initials avatars.** They keep the interface consistent and avoid depending on a photo of every person.
+- **Three categories.** The survey showed people care about stories, traditions, and photos, so memories are organized into Stories & Journeys, Traditions & Culture, and Moments & Keepsakes.
+- **Pull-quote cards.** Memories without a photo show a quote from the story so every card still feels designed and not empty.
+- **Prompts with no pressure.** Since many people mean to ask older relatives about their stories and never do, the home page offers an optional conversation starter, with no streaks or reminders.
 
 ## Implementation
 
@@ -65,14 +80,16 @@ Built as a React single-page app with Vite. It is a frontend prototype: all data
 
 **State & data:**
 - `src/data/members.js` — the family: spaces, households, and members (54 people across the two family spaces; the immediate family belongs to both)
-- `ArchiveContext` — holds the current space and the memories in React state, and derives the households and members shown for that space
+- `src/data/memories.js` — the categories and the memories, each with its category, people, contributor, space, and related memories
+- `src/data/prompts.js` — the conversation-starter questions
+- `ArchiveContext` — holds the current space and the memories in React state, and derives the households, members, and memories shown for that space
 
 **Structure:**
 - `src/components/layout/` — header, navigation, and space switcher
+- `src/components/memory/` — the memory card
 - `src/components/ui/` — reusable pieces (initials avatars)
-- `src/pages/` — Home and Members
-- `src/styles/` — tokens, global, layout, and page styles
-
+- `src/pages/` — Home, Members, and the memory page
+- `src/styles/` — tokens, global, layout, page, and memory styles
 
 ## Running locally
 ```

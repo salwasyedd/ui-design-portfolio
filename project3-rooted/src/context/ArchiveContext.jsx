@@ -1,12 +1,13 @@
 import { createContext, useContext, useMemo, useState } from 'react'
 import { CURRENT_USER_ID, households, members, spaces } from '../data/members.js'
+import { seedMemories } from '../data/memories.js'
 
 const ArchiveContext = createContext(null)
 
 export function ArchiveProvider({ children }) {
   const [currentSpaceId, setCurrentSpaceId] = useState('syed')
-  // Memories live in React state only (prototype, no backend). Mock memories are added in a later phase.
-  const [memories, setMemories] = useState([])
+  // Memories live in React state only (prototype, no backend). They start from the seed data and reset on refresh.
+  const [memories, setMemories] = useState(seedMemories)
 
   const value = useMemo(() => {
     const currentSpace = spaces.find((s) => s.id === currentSpaceId)
