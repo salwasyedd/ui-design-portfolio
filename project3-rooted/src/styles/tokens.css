@@ -1,0 +1,33 @@
+:root {
+  /* Palette (from blueprint) */
+  --linen: #f5f0e7;
+  --sand: #d8c5ad;
+  --clay: #a47c58;
+  --olive: #53664f;
+  --ink: #40362f;
+
+  /* Derived */
+  --linen-deep: #ede5d8;      /* cards / subtle panels */
+  --ink-soft: #6b5e54;        /* secondary text (AA on linen) */
+  --clay-deep: #80593a;       /* clay used for small text (AA on linen) */
+  --olive-dark: #435440;      /* hover for olive */
+  --line: rgba(64, 54, 47, 0.14);
+  --line-strong: rgba(64, 54, 47, 0.28);
+
+  /* Type */
+  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Shape + spacing */
+  --radius: 6px;
+  --radius-lg: 10px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --max-width: 1180px;
+}
