@@ -19,7 +19,9 @@ export default function MemoryCard({ memory }) {
         {memory.image ? (
           <img src={memory.image} alt={memory.title} />
         ) : (
-          <p className="memory-quote">“{excerpt(memory.story)}”</p>
+          <p className="memory-quote">
+            {memory.story ? `“${excerpt(memory.story)}”` : 'Voice note'}
+          </p>
         )}
       </div>
       <div className="memory-body">
