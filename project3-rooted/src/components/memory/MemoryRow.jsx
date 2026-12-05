@@ -26,7 +26,7 @@ export default function MemoryRow({ memory }) {
         <p className="memory-cat">{categoryLabels}</p>
         <h3 className="row-title">{memory.title}</h3>
         <p className="row-excerpt">
-          {memory.story ? excerpt(memory.story) : memory.type === 'voice' ? 'Voice note' : ''}
+          {memory.blurb || (memory.story ? excerpt(memory.story) : memory.type === 'voice' ? 'Voice note' : '')}
         </p>
         {meta && <p className="memory-meta">{meta}</p>}
       </div>

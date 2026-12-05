@@ -27,6 +27,7 @@ export default function MemoryCard({ memory }) {
       <div className="memory-body">
         <p className="memory-cat">{primary.label}</p>
         <h3 className="memory-title">{memory.title}</h3>
+        {memory.blurb && <p className="memory-blurb">{memory.blurb}</p>}
         {meta && <p className="memory-meta">{meta}</p>}
         <div className="memory-by">
           <Avatar member={contributor} size="sm" />

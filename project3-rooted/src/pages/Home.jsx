@@ -23,16 +23,23 @@ export default function Home() {
 
   return (
     <div className="container">
-      <section className="hero">
-        <p className="eyebrow">{currentSpace.name} · {currentSpace.tagline}</p>
-        <h1>Every family has stories worth keeping.</h1>
-        <p className="lede">{currentSpace.description}</p>
-        <div className="hero-actions">
-          <Link to="/add" className="btn btn-primary">
-            <Plus size={18} aria-hidden="true" /> Add a memory
-          </Link>
-          <Link to="/archive" className="btn btn-ghost">Browse the archive</Link>
+      <section className={`hero ${currentSpace.cover ? 'hero-with-image' : ''}`}>
+        <div className="hero-text">
+          <p className="eyebrow">{currentSpace.name} · {currentSpace.tagline}</p>
+          <h1>Every family has stories worth keeping.</h1>
+          <p className="lede">{currentSpace.description}</p>
+          <div className="hero-actions">
+            <Link to="/add" className="btn btn-primary">
+              <Plus size={18} aria-hidden="true" /> Add a memory
+            </Link>
+            <Link to="/archive" className="btn btn-ghost">Browse the archive</Link>
+          </div>
         </div>
+        {currentSpace.cover && (
+          <div className="hero-image">
+            <img src={currentSpace.cover} alt={`The ${currentSpace.name} together`} />
+          </div>
+        )}
       </section>
 
       <section className="stat-row" aria-label="Space summary">

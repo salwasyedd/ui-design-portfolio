@@ -25,6 +25,7 @@ export const spaces = [
     name: 'Syed Family',
     kind: 'family',
     tagline: "Dad's side",
+    cover: '/images/syedfam.jpg',
     description: 'The children, grandchildren, and families that grew from Suraiya Sultana and Syed Mohib Ali Arshad.',
   },
   {
@@ -32,6 +33,7 @@ export const spaces = [
     name: 'Khan/Asif Family',
     kind: 'family',
     tagline: "Mom's side",
+    cover: '/images/khanfam.jpg',
     description: 'The family of Asif Khan and Aneesa Asif, and everyone who gathers around them.',
   },
 ]
@@ -39,7 +41,7 @@ export const spaces = [
 const householdDefs = [
   {
     id: 'home',
-    name: "Munam & Afreen's family",
+    name: 'Your family',
     spaces: ['syed', 'khan'],
     members: [
       p('munam', 'Munam Syed', 'Dad', 2),
@@ -94,7 +96,7 @@ const householdDefs = [
       p('mannan', 'Mannan Syed', "Dad's brother", 2),
       p('anjum', 'Anjum Khan', "Dad's brother's wife", 2),
       p('abu-bakr', 'Abu-bakr Syed', 'Cousin', 3),
-      p('mohib-ali-syed', 'Mohib Ali Syed', 'Cousin', 3),
+      p('mohib-ali', 'Mohib Ali Syed', 'Cousin', 3),
       p('usman', 'Usman Syed', 'Cousin', 3),
     ],
   },

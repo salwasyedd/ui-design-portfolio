@@ -1,14 +1,19 @@
-import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft } from 'lucide-react'
+import { useState } from 'react'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { ArrowLeft, Pencil, Trash2 } from 'lucide-react'
 import { useArchive } from '../context/ArchiveContext.jsx'
-import { getMember } from '../data/members.js'
+import { CURRENT_USER_ID, getMember } from '../data/members.js'
 import { categoryById } from '../data/memories.js'
 import MemoryCard from '../components/memory/MemoryCard.jsx'
 import Avatar from '../components/ui/Avatar.jsx'
 
 export default function MemoryDetail() {
   const { id } = useParams()
-  const { memories } = useArchive()
+  const navigate = useNavigate()
+  const location = useLocation()
+  const { memories, deleteMemory } = useArchive()
+  const [confirming, setConfirming] = useState(false)
+  const [ratios, setRatios] = useState({})
   const memory = memories.find((m) => m.id === id)
 
   if (!memory) {
@@ -16,7 +21,7 @@ export default function MemoryDetail() {
       <div className="container page">
         <div className="page-head">
           <h2>Memory not found</h2>
-          <p><Link to="/" className="text-link">Back to home</Link></p>
+          <p><Link to="/archive" className="text-link">Back to the archive</Link></p>
         </div>
       </div>
     )
@@ -26,12 +31,28 @@ export default function MemoryDetail() {
   const people = memory.peopleIds.map(getMember).filter(Boolean)
   const related = memory.relatedIds.map((rid) => memories.find((m) => m.id === rid)).filter(Boolean)
   const meta = [memory.dateLabel, memory.location].filter(Boolean).join(' · ')
+  const isOwner = memory.contributorId === CURRENT_USER_ID
+
+  // Go back to wherever you came from. If this page was opened directly, go to the archive.
+  const goBack = () => {
+    if (location.key !== 'default') navigate(-1)
+    else navigate('/archive')
+  }
+
+  const handleDelete = () => {
+    deleteMemory(memory.id)
+    navigate('/archive', { replace: true })
+  }
+
+  const gallery =
+    memory.images && memory.images.length ? memory.images : memory.image ? [memory.image] : []
+  const ratioSum = gallery.reduce((sum, src) => sum + (ratios[src] || 1.5), 0)
 
   return (
     <div className="container page">
-      <Link to="/" className="text-link back-link">
+      <button type="button" className="text-link back-link" onClick={goBack}>
         <ArrowLeft size={16} aria-hidden="true" /> Back
-      </Link>
+      </button>
 
       <article className="detail">
         <p className="eyebrow">
@@ -40,7 +61,36 @@ export default function MemoryDetail() {
         <h1 className="detail-title">{memory.title}</h1>
         {meta && <p className="muted detail-meta">{meta}</p>}
 
-        {memory.image && <img className="detail-image" src={memory.image} alt={memory.title} />}
+        {gallery.length > 0 && (
+          <div
+            className={`detail-gallery ${gallery.length > 1 ? 'multi' : ''}`}
+            style={
+              gallery.length > 1
+                ? { '--ratio-sum': ratioSum, '--gap-total': `${(gallery.length - 1) * 0.75}rem` }
+                : undefined
+            }
+          >
+            {gallery.map((src, i) => (
+              <div
+                className="gallery-item"
+                key={src}
+                style={gallery.length > 1 ? { flexGrow: ratios[src] || 1.5 } : undefined}
+              >
+                <img
+                  className={`detail-image ${gallery.length === 1 ? 'single' : ''}`}
+                  src={src}
+                  alt={gallery.length > 1 ? `${memory.title}, photo ${i + 1}` : memory.title}
+                  onLoad={(e) => {
+                    const { naturalWidth, naturalHeight } = e.target
+                    if (naturalHeight) {
+                      setRatios((r) => ({ ...r, [src]: naturalWidth / naturalHeight }))
+                    }
+                  }}
+                />
+              </div>
+            ))}
+          </div>
+        )}
 
         <div className="detail-story">
           {memory.story.split('\n\n').map((para, i) => (
@@ -72,6 +122,33 @@ export default function MemoryDetail() {
             </div>
           )}
         </div>
+
+        {isOwner && (
+          <div className="detail-actions" aria-live="polite">
+            {confirming ? (
+              <div className="confirm-box">
+                <p><strong>Delete this memory?</strong> This can&rsquo;t be undone.</p>
+                <div className="confirm-buttons">
+                  <button type="button" className="btn btn-danger" onClick={handleDelete}>
+                    Yes, delete it
+                  </button>
+                  <button type="button" className="btn btn-ghost" onClick={() => setConfirming(false)}>
+                    Keep it
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <>
+                <Link to={`/archive/${memory.id}/edit`} className="btn btn-ghost">
+                  <Pencil size={16} aria-hidden="true" /> Edit
+                </Link>
+                <button type="button" className="btn btn-ghost btn-delete" onClick={() => setConfirming(true)}>
+                  <Trash2 size={16} aria-hidden="true" /> Delete
+                </button>
+              </>
+            )}
+          </div>
+        )}
       </article>
 
       {related.length > 0 && (
