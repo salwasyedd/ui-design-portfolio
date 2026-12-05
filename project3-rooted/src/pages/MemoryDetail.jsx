@@ -6,12 +6,13 @@ import { CURRENT_USER_ID, getMember } from '../data/members.js'
 import { categoryById } from '../data/memories.js'
 import MemoryCard from '../components/memory/MemoryCard.jsx'
 import Avatar from '../components/ui/Avatar.jsx'
+import AudioPlayer from '../components/memory/AudioPlayer.jsx'
 
 export default function MemoryDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
   const location = useLocation()
-  const { memories, deleteMemory } = useArchive()
+  const { memories, deleteMemory, showToast } = useArchive()  
   const [confirming, setConfirming] = useState(false)
   const [ratios, setRatios] = useState({})
   const memory = memories.find((m) => m.id === id)
@@ -41,6 +42,7 @@ export default function MemoryDetail() {
 
   const handleDelete = () => {
     deleteMemory(memory.id)
+    showToast('Memory deleted')
     navigate('/archive', { replace: true })
   }
 
@@ -92,11 +94,17 @@ export default function MemoryDetail() {
           </div>
         )}
 
-        <div className="detail-story">
-          {memory.story.split('\n\n').map((para, i) => (
-            <p key={i}>{para}</p>
-          ))}
-        </div>
+        {memory.type === 'voice' && memory.audioSeconds > 0 && (
+          <AudioPlayer duration={memory.audioSeconds} />
+        )}
+
+        {memory.story && (
+          <div className="detail-story">
+            {memory.story.split('\n\n').map((para, i) => (
+              <p key={i}>{para}</p>
+            ))}
+          </div>
+        )}
 
         <hr className="hairline" />
 

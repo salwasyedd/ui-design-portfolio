@@ -2,6 +2,7 @@ import { Link, NavLink, Outlet } from 'react-router-dom'
 import { ChevronDown, Plus } from 'lucide-react'
 import { useArchive } from '../../context/ArchiveContext.jsx'
 import ScrollToTop from './ScrollToTop.jsx'
+import Toast from '../ui/Toast.jsx'
 
 const navItems = [
   { to: '/', label: 'Home', end: true },
@@ -17,6 +18,7 @@ export default function Layout() {
   return (
     <>
       <ScrollToTop />
+      <Toast />      
       <a className="skip-link" href="#main">Skip to content</a>      
       <header className="site-header">
         <div className="container header-inner">

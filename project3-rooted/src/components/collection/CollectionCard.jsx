@@ -20,7 +20,7 @@ export default function CollectionCard({ collection }) {
       </div>
       <div className="collection-body">
         <h3 className="collection-name">{collection.name}</h3>
-        <p className="collection-desc">{collection.description}</p>
+        {collection.description && <p className="collection-desc">{collection.description}</p>}        
         <p className="collection-count">
           {count} {count === 1 ? 'memory' : 'memories'}
         </p>

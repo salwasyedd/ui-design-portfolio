@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useState } from 'react'
+import { createContext, useCallback, useContext, useMemo, useState } from 'react'
 import { CURRENT_USER_ID, households, members, spaces } from '../data/members.js'
 import { seedMemories } from '../data/memories.js'
 import { seedCollections } from '../data/collections.js'
@@ -11,6 +11,10 @@ export function ArchiveProvider({ children }) {
   // They start from the seed data and reset on refresh.
   const [memories, setMemories] = useState(seedMemories)
   const [collections, setCollections] = useState(seedCollections)
+  const [toast, setToast] = useState(null)
+
+  const showToast = useCallback((message) => setToast({ id: Date.now(), message }), [])
+  const dismissToast = useCallback(() => setToast(null), [])
 
   const value = useMemo(() => {
     const currentSpace = spaces.find((s) => s.id === currentSpaceId)
@@ -35,6 +39,9 @@ export function ArchiveProvider({ children }) {
       spaceMemories,
       collections,
       spaceCollections,
+      toast,
+      showToast,
+      dismissToast,
 
       addMemory: (memory) =>
         setMemories((prev) => [
@@ -73,13 +80,13 @@ export function ArchiveProvider({ children }) {
         setCollections((prev) => prev.map((c) => (c.id === id ? { ...c, ...changes } : c))),
       deleteCollection: (id) => setCollections((prev) => prev.filter((c) => c.id !== id)),
     }
-  }, [currentSpaceId, memories, collections])
+  }, [currentSpaceId, memories, collections, toast, showToast, dismissToast])
 
   return <ArchiveContext.Provider value={value}>{children}</ArchiveContext.Provider>
 }
 
 export function useArchive() {
   const ctx = useContext(ArchiveContext)
-  if (!ctx) throw new Error('useArchive must be used inside ArchiveContext')
+  if (!ctx) throw new Error('useArchive must be used inside ArchiveProvider')
   return ctx
 }

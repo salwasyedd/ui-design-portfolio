@@ -22,7 +22,7 @@ export default function AddMemory() {
   const navigate = useNavigate()
   const routerLocation = useLocation()
   const { id } = useParams()
-  const { spaces, memories, currentSpaceId, setCurrentSpaceId, addMemory, updateMemory } = useArchive()
+  const { spaces, memories, currentSpaceId, setCurrentSpaceId, addMemory, updateMemory, showToast } = useArchive()
 
   // If there is an id in the address, we are editing an existing memory
   const isEdit = Boolean(id)
@@ -169,6 +169,7 @@ export default function AddMemory() {
         quickCapture: !hasDetails,
         relatedIds,
       })
+      showToast('Changes saved')
       goBack()
       return
     }
@@ -194,6 +195,7 @@ export default function AddMemory() {
     }
 
     addMemory(memory)
+    showToast(`Memory saved to ${spaces.find((s) => s.id === destination)?.name}`)
     setCurrentSpaceId(destination)
     // replace: true so Back doesn't return to an empty "Add a memory" form
     navigate(`/archive/${memory.id}`, { replace: true })

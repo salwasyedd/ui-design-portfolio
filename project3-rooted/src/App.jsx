@@ -9,6 +9,7 @@ import AddMemory from './pages/AddMemory.jsx'
 import Timeline from './pages/Timeline.jsx'
 import Collections from './pages/Collections.jsx'
 import CollectionDetail from './pages/CollectionDetail.jsx'
+import CollectionForm from './pages/CollectionForm.jsx'
 
 
 export default function App() {
@@ -21,7 +22,9 @@ export default function App() {
         <Route path="archive/:id/edit" element={<AddMemory />} />
         <Route path="timeline" element={<Timeline />} />       
         <Route path="collections" element={<Collections />} />
-        <Route path="collections/:id" element={<CollectionDetail />} />        
+        <Route path="collections/new" element={<CollectionForm />} />
+        <Route path="collections/:id" element={<CollectionDetail />} />
+        <Route path="collections/:id/edit" element={<CollectionForm />} /> 
         <Route path="members" element={<Members />} />
         <Route path="add" element={<AddMemory />} />
         <Route path="*" element={<Stub title="Page not found" note="That page doesn't exist." />} />
