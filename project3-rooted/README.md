@@ -205,7 +205,7 @@ AI tools were used as supporting resources. I came up with the idea, made the de
 ## Links
 
 - **Source code:** [GitHub repository](https://github.com/salwasyedd/ui-design-portfolio/tree/main/project3-rooted)
-- **Live app:** [ADD-LINK-HERE](ADD-LINK-HERE)
+- **Live app:** [Click Here](https://ui-design-portfolio-project3-rooted.vercel.app)
 
 ## Running locally
 ```
