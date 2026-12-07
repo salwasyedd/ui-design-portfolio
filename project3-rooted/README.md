@@ -200,7 +200,7 @@ AI tools were used as supporting resources. I came up with the idea, made the de
 
 ## Project Demo
 
-[Watch the demo video](ADD-LINK-HERE)
+[Watch the demo video](https://drive.google.com/file/d/136PxbMzVwy1m9FbBXG9-xCOSof0-mdM2/view?usp=sharing)
 
 ## Links
 
